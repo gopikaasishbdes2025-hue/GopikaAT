@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gopika Thumbayil — Portfolio</title>
+
+  <!-- Simple Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F9F6EE;
+      color: #162419;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Headings use the exact same serif font everywhere */
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Small margin on both left and right sides */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    /* ================= 1. GREEN HOME / HERO SECTION ================= */
+    .hero-wrapper {
+      background-color: #16301D;
+      color: #F9F6EE;
+      padding-bottom: 90px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #F9F6EE;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: #F9F6EE;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #EBF058;
+    }
+
+    .btn-nav {
+      border: 1.5px solid #F9F6EE;
+      color: #F9F6EE;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background-color: #F9F6EE;
+      color: #16301D;
+    }
+
+    /* Hero: Text on the Left, Illustration PNG on the Right */
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding-top: 48px;
+    }
+
+    .hero-text {
+      flex: 1;
+      text-align: left;
+    }
+
+    .hero-text h1 {
+      font-size: 64px;
+      color: #F9F6EE;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: rgba(249, 246, 238, 0.85);
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background-color: #EBF058;
+      color: #16301D;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-hero:hover {
+      background-color: #F6D347;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= 2. TICKER BANNER ================= */
+    .ticker {
+      background-color: #F3EBD3;
+      border-top: 1px solid rgba(22, 36, 25, 0.15);
+      border-bottom: 1px solid rgba(22, 36, 25, 0.15);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: scrollText 25s linear infinite;
+    }
+
+    .ticker-track span {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-right: 36px;
+      color: #162419;
+    }
+
+    @keyframes scrollText {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ================= 3. PROJECTS SECTION ================= */
+    .work-section {
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 84px;
+    }
+
+    .section-title h2 {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      font-size: 16px;
+      color: #4A524B;
+    }
+
+    .project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+      margin-bottom: 110px;
+    }
+
+    .project-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Flips image to the left on alternating rows */
+    .project-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .project-info {
+      flex: 1;
+    }
+
+    .project-info h3 {
+      font-size: 34px;
+      margin-bottom: 16px;
+      color: #162419;
+    }
+
+    .project-info p {
+      font-size: 15.5px;
+      color: #3E463F;
+      margin-bottom: 14px;
+    }
+
+    .project-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .project-visual img {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+    }
+
+    .video-box {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .video-box img {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ================= 4. YELLOW ABOUT & FOOTER WITH GREEN TEXT ================= */
+    .footer-wrapper {
+      background-color: #F6D347;
+      color: #16301D;
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+
+    .about-row {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      padding-bottom: 80px;
+      border-bottom: 1.5px solid rgba(22, 48, 29, 0.2);
+    }
+
+    .about-photo {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-photo img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    .about-text {
+      flex: 1.2;
+    }
+
+    .about-text h2 {
+      font-size: 46px;
+      color: #16301D;
+      margin-bottom: 8px;
+    }
+
+    .about-subtitle {
+      color: #16301D;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: #16301D;
+      opacity: 0.9;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1.5px solid #16301D;
+      color: #16301D;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 64px;
+      gap: 40px;
+    }
+
+    .contact-left h2 {
+      font-size: 48px;
+      color: #16301D;
+      margin-bottom: 14px;
+    }
+
+    .contact-left p {
+      color: #16301D;
+      opacity: 0.9;
+      max-width: 380px;
+    }
+
+    .contact-right {
+      text-align: right;
+    }
+
+    .contact-right a {
+      display: block;
+      color: #16301D;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 16px;
+      margin-bottom: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact-right a:hover {
+      opacity: 0.7;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid #16301D;
+      color: #16301D;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 0;
+      transition: all 0.2s ease;
+    }
+
+    .socials a:hover {
+      background-color: #16301D;
+      color: #F6D347;
+      opacity: 1;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 850px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-grid,
+      .project-row,
+      .project-row.reverse,
+      .about-row,
+      .contact-row {
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .hero-text h1 {
+        font-size: 44px;
+      }
+
+      .contact-right {
+        text-align: left;
+      }
+
+      .socials {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. GREEN HOME / HERO PAGE -->
+  <div class="hero-wrapper">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="brand">GopikaThumbayil</a>
+        <div class="nav-links">
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#about" class="nav-link">About Me</a>
+          <a href="#contact" class="btn-nav">LET'S TALK ↗</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <!-- Left Side Text -->
+        <div class="hero-text">
+          <h1>Big ideas.<br>A playful mind.</h1>
+          <p>I turn complex ideas into things you can feel, play with, and remember. A little logic. A lot of heart.</p>
+          <a href="#work" class="btn-hero">EXPLORE MY WORK ↗</a>
+        </div>
+
+        <!-- Right Side Illustration PNG -->
+        <div class="hero-image">
+          <img src="assets/CharacterFront(website).png" alt="Hero Illustration" onerror="this.src='https://placehold.co/460x420/16301D/EBF058/png?text=assets/hero-illustration.png'">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TICKER BANNER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>STORIES WITH SOUL</span>
+      <span>•</span>
+      <span>BRANDS WITH CHARACTER</span>
+      <span>•</span>
+      <span>IDEAS THAT PLAY</span>
+      <span>•</span>
+      <span>DESIGN THAT CONNECTS</span>
+      <span>•</span>
+      <span>STORIES WITH SOUL</span>
+      <span>•</span>
+      <span>BRANDS WITH CHARACTER</span>
+      <span>•</span>
+      <span>IDEAS THAT PLAY</span>
+      <span>•</span>
+      <span>DESIGN THAT CONNECTS</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- 3. SELECTED WORK -->
+  <section id="work" class="work-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>A few things I've put my heart into.</h2>
+        <p>Different mediums. Same curious mind.</p>
+      </div>
+
+      <!-- Project 1: Ouroboros -->
+      <div class="project-row">
+        <div class="project-info">
+          <h3>Ouroboros</h3>
+          <p>"Ouroboros" is an ancient symbol of a serpent eating its own tail. It represents an endless cycle—where every ending leads to a new beginning. This connects directly to growth and transformation, where a person is constantly changing, and even when the journey ends, a new version of them begins.</p>
+          <p>The game is built around the idea of a cycle—entering the unknown, facing challenges, and coming out transformed in a symbolic way where the game slowly changes. The name OUROBOROS features interwoven infinity loops forming a cycle like a serpent eating its own tail.</p>
+        </div>
+        <div class="project-visual">
+          <img src="assets/ouroborus(website)png.png" alt="Ouroboros Board Game" onerror="this.src='https://placehold.co/460x360/F9F6EE/162419/png?text=assets/ouroboros-box.png'">
+        </div>
+      </div>
+
+      <!-- Project 2: When Will I See A Rainbow Again -->
+      <div class="project-row reverse">
+        <div class="project-info">
+          <h3>When Will I See A Rainbow Again</h3>
+          <p>This children's picture book called "When Will I See A Rainbow Again" was illustrated in Photoshop and the text and formatting were added using InDesign. The mascot of the book is Lucy, a curious little girl who wants to know how a small puddle of water disappears.</p>
+          <p>This book explains this concept by showing a conversation between Lucy and her raindrop friend named Kia. Across 18 colorful pages, elements like water, wind, and sun are personified so Lucy can converse with them and discover how the water cycle and rainbows work.</p>
+        </div>
+        <div class="project-visual">
+          <img src="assets/bookCharacter(website)png.png" alt="When Will I See A Rainbow Again" onerror="this.src='https://placehold.co/460x360/F9F6EE/162419/png?text=assets/rainbow-book.png'">
+        </div>
+      </div>
+
+      <!-- Project 3: Life of a show girl -->
+      <div class="project-row">
+        <div class="project-info">
+          <h3>Life of a show girl</h3>
+          <p>Illustrated frame-by-frame in Photoshop and Procreate, exploring the emotional reality of a model in today's fashion industry. On the surface, the main character is crafted to appear effortless and flawless, reflecting the curated perfection demanded by the spotlight.</p>
+          <p>However, as the narrative unfolds, the polished exterior begins to crack. By the end of the piece, the viewer is confronted with the reality that she is simply human—an individual whose identity is artificially beautified by an unforgiving industry.</p>
+        </div>
+        <div class="project-visual">
+          <div class="video-box">
+            <img src="assets/LL.png" alt="Life of a show girl" onerror="this.src='https://placehold.co/460x300/121613/F9F6EE/png?text=assets/showgirl-animation.gif'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: NGO: Akshaya Patra -->
+      <div class="project-row reverse">
+        <div class="project-info">
+          <h3>NGO: Akshaya Patra</h3>
+          <p>Akshaya Patra Foundation is a non-profit organization dedicated to eliminating classroom hunger and supporting education in India. By providing nutritious mid-day meals to millions of children, it encourages school attendance, learning, and helps build a healthier, brighter future.</p>
+          <p>The packaging design is child-friendly, using warm colors and playful illustrations to create an emotional connection. The mascot adds a sense of comfort and joy, while the clean layout ensures clarity of information aligned with the NGO's mission.</p>
+        </div>
+        <div class="project-visual">
+          <img src="assets/akshayPatra(website)png.png" alt="Akshaya Patra Mascot" style="max-width: 380px;" onerror="this.src='https://placehold.co/380x380/F9F6EE/162419/png?text=assets/akshaya-patra-mascot.png'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. YELLOW ABOUT & CONTACT FOOTER WITH GREEN TEXT -->
+  <footer class="footer-wrapper">
+    <div class="container">
+      <!-- About Me Section -->
+      <div id="about" class="about-row">
+        <div class="about-photo">
+          <img src="assets/Profile_(website).png" alt="Gopika Thumbayil" onerror="this.src='https://placehold.co/300x300/16301D/F6D347/png?text=assets/gopika-portrait.png'">
+        </div>
+        <div class="about-text">
+          <h2>Hi, I'm Gopika.</h2>
+          <div class="about-subtitle">Equal parts structure &amp; daydream.</div>
+          <p>I'm a communication design student who loves turning complex ideas into tangible, thoughtful experiences. From a board game about transformation to a picture book about rainbows, I'm drawn to the space where logical systems meet creative storytelling.</p>
+          <span class="badge">OPEN TO DESIGN INTERNSHIP OPPORTUNITIES</span>
+        </div>
+      </div>
+
+      <!-- Let's Talk / Contact Section -->
+      <div id="contact" class="contact-row">
+        <div class="contact-left">
+          <h2>Let's make<br>a little magic.</h2>
+          <p>I'm looking for a design internship where I can learn, experiment, and make a difference.</p>
+        </div>
+        <div class="contact-right">
+          <a href="mailto:gopika.asish.bdes2025@atlasskilltech.university">gopika.asish.bdes2025@atlasskilltech.university ↗</a>
+          <a href="tel:13310196">13310196</a>
+          <div class="socials">
+            <a href="#">in</a>
+            <a href="#">Bē</a>
+            <a href="#">IG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
